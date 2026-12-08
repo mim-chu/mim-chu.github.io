@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>チャットを開いています…</title>
+<style>
+  body { font-family: sans-serif; background:#f3ead8; color:#333; text-align:center; padding:3em 1em; }
+  a.btn { display:inline-block; margin-top:1em; padding:.8em 1.6em; background:#5b7fa6; color:#fff; border-radius:8px; text-decoration:none; }
+</style>
+</head>
+<body>
+<p id="msg">チャットを開いています…</p>
+<p><a class="btn" id="manual" href="#" style="display:none">開かないときはここをタップ</a></p>
+<script>
+  var t = new URLSearchParams(location.search).get('t') || '';
+  var ok = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(t);
+  if (ok) {
+    var url = 'hatch://thread/' + t;
+    var a = document.getElementById('manual');
+    a.href = url;
+    a.style.display = 'inline-block';
+    setTimeout(function () { location.href = url; }, 600);
+  } else {
+    document.getElementById('msg').textContent = 'リンクが正しくありませんでした。';
+  }
+</script>
+</body>
+</html>
