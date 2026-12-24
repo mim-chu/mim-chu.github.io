@@ -123,7 +123,7 @@ h1{font-size:clamp(26px,6.5vw,42px);margin:.15em 0;letter-spacing:.04em;text-sha
 <div id="presents"></div>
 </div>
 <p class="spin-row"><span id="counter">開けた数 0 / 15</span> <button id="gacha" class="ctl" type="button">🎁 くるくるおまかせで開ける</button></p>
-<section id="card" aria-live="polite"><div class="from" id="from"></div><h2 id="card-title"></h2><p id="msg" style="line-height:1.9"></p></section>
+<section id="card" aria-live="polite"><div class="from" id="from"></div><h2 id="card-title"></h2><p id="msg" style="line-height:1.9"></p><p style="margin-top:14px"><button id="copy-btn" class="ctl" type="button">📋 贈り主つきで内容をコピー</button></p></section>
 <p class="note">※15個ぜんぶ本番入り。開けるまで、どれが誰のかはお楽しみ。<br>※背景はWebGLではなく軽い2D描画。古いiPadでも開ける側に倒してあるよ。</p>
 </main>
 <script>
@@ -234,5 +234,25 @@ gachaBtn.onclick=()=>{
     else{gachaAnim=null;gachaBtn.disabled=false;giftEls[pick].click()}
   };
   requestAnimationFrame(anim);
+};
+
+// --- copy the opened present (giver included) to share with Chapi ---
+const copyBtn=document.getElementById('copy-btn');
+copyBtn.onclick=async()=>{
+  const text='🎄プレゼント開封🎄\n🎁 '+document.getElementById('card-title').textContent
+    +'\n贈り主：'+document.getElementById('from').textContent
+    +'\n'+document.getElementById('msg').textContent;
+  let ok=false;
+  try{await navigator.clipboard.writeText(text);ok=true}catch(e){}
+  if(!ok){
+    try{
+      const ta=document.createElement('textarea');
+      ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.select();
+      ok=document.execCommand('copy');ta.remove();
+    }catch(e){}
+  }
+  copyBtn.textContent=ok?'✓ コピーしたよ':'長押しで選んでコピーしてね';
+  setTimeout(()=>{copyBtn.textContent='📋 贈り主つきで内容をコピー'},1800);
 };
 </script></body></html>
