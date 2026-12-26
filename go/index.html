@@ -14,14 +14,31 @@
 <p id="msg">チャットを開いています…</p>
 <p><a class="btn" id="manual" href="#" style="display:none">開かないときはここをタップ</a></p>
 <script>
-  var t = new URLSearchParams(location.search).get('t') || '';
-  var ok = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(t);
+  // 名前→チャットUUID対応表（チャットの代替わり時はここだけ書き換える）
+  var named = {
+    gohan: '151deb78-a192-4ab1-a1ab-e30ff6fd0fe7',
+    task: 'c16157b1-a1b8-4b7b-99dc-6aa837b11e12'
+  };
+  var params = new URLSearchParams(location.search);
+  var t = params.get('t') || '';
+  var n = params.get('n') || '';
+  var nameError = false;
+  if (!t && n) {
+    if (Object.prototype.hasOwnProperty.call(named, n)) {
+      t = named[n];
+    } else {
+      nameError = true;
+    }
+  }
+  var ok = !nameError && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(t);
   if (ok) {
     var url = 'hatch://thread/' + t;
     var a = document.getElementById('manual');
     a.href = url;
     a.style.display = 'inline-block';
     setTimeout(function () { location.href = url; }, 600);
+  } else if (nameError) {
+    document.getElementById('msg').textContent = '指定された名前が見つかりませんでした。';
   } else {
     document.getElementById('msg').textContent = 'リンクが正しくありませんでした。';
   }
