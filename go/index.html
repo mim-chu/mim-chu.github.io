@@ -33,7 +33,8 @@
   }
   var ok = !nameError && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(t);
   if (ok) {
-    var url = 'hatch://thread/' + t;
+    var via = params.get('via') || '';
+    var url = (via === 'web') ? 'https://muse.ai/thread/' + t : 'hatch://thread/' + t;
     var a = document.getElementById('manual');
     a.href = url;
     a.style.display = 'inline-block';
